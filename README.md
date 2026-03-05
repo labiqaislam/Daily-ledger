@@ -1,36 +1,36 @@
-# 📰 Offline News Reader
+# Offline News Reader
 
-A production-ready Flutter news reader app built with Clean Architecture, offline-first design, local caching, bookmarks, and background notifications.
+A Flutter news reader app with offline caching, bookmarks, and background notifications.
 
-> Built with Flutter • Riverpod • Sqflite • Hive • Dio • Workmanager
+> Flutter • Riverpod • Sqflite • Hive • Dio • Workmanager
 
 ---
 
-## 📱 Screenshots
+## Screenshots
 
 | Home Feed | Article Detail | Bookmarks | Notifications |
 | ![home](assets/screenshots/home.png) | ![detail](assets/screenshots/detail.png) | ![bookmarks](assets/screenshots/bookmarks.png) | ![notifications](assets/screenshots/notifications.png) |
 
 ---
 
-## ✨ Features
+## Features
 
-- 🌍 **World News Feed** — Top headlines from GNews API
-- 📦 **Offline Reading** — Articles cached locally via Sqflite
-- 🔖 **Bookmarks** — Save articles with Hive (persists across restarts)
-- 🔍 **Search** — Full-text search through cached articles
-- 🔔 **Background Notifications** — Notified when new articles arrive, even when app is closed
-- 🌙 **Dark Mode** — Automatic system theme support
-- 🔗 **Share & Open** — Share URLs or open full articles in browser
-- ♾️ **Infinite Scroll** — Paginated news loading
-- 💀 **Shimmer Loading** — Skeleton loading states
-- 📡 **Offline Banner** — Visual indicator when offline
+- World news feed via GNews API
+- Offline reading — articles cached locally with Sqflite
+- Bookmarks — saved with Hive, persist across restarts
+- Full-text search through cached articles
+- Background notifications when new articles arrive
+- Dark mode via system theme
+- Share URLs or open articles in browser
+- Infinite scroll with paginated loading
+- Shimmer skeleton loading states
+- Offline banner indicator
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
-This project follows **Clean Architecture** with strict layer separation:
+Clean Architecture with strict layer separation:
 
 ```
 lib/
@@ -58,11 +58,12 @@ lib/
 │       ├── pages/          # Home, Detail, Bookmarks, Search, Notifications
 │       └── widgets/        # NewsCard, Shimmer, OfflineBanner, etc.
 │
-├── injection_container.dart  # GetIt dependency injection
+├── injection_container.dart
 └── main.dart
 ```
 
 ### Data Flow
+
 ```
 UI → Riverpod Provider → Use Case → Repository
                                         ↓
@@ -74,80 +75,47 @@ UI → Riverpod Provider → Use Case → Repository
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Flutter SDK `>=3.0.0` — [Install Flutter](https://docs.flutter.dev/get-started/install)
+- Flutter SDK `>=3.0.0`
 - Dart SDK `>=3.0.0`
 - Android Studio or VS Code
-- A **GNews API key** — [Get one free at gnews.io](https://gnews.io)
+- GNews API key — [gnews.io](https://gnews.io)
 
-### 1. Clone the repository
+### Setup
 
 ```bash
 git clone https://github.com/labiqaislam/Daily-ledger.git
 cd offline-news-reader
 ```
 
-### 2. Add your API key
-
-Open `lib/core/constants/app_constants.dart` and replace the placeholder:
+Open `lib/core/constants/app_constants.dart` and add your key:
 
 ```dart
-static const String apiKey = 'YOUR_API_KEY_HERE'; // ← paste your GNews key here
+static const String apiKey = 'YOUR_API_KEY_HERE';
 ```
-
-> ⚠️ Never commit your real API key. See the [Security](#-security--api-key) section below.
-
-### 3. Install dependencies
 
 ```bash
 flutter pub get
-```
-
-### 4. Run the app
-
-```bash
 flutter run
 ```
 
-### 5. Build release APK
+### Release build
 
 ```bash
 flutter build apk --release
 ```
 
----
-
-
-
-# Debug
-flutter run --dart-define=GNEWS_API_KEY=your_key_here
-
-# Release APK
-flutter build apk --dart-define=GNEWS_API_KEY=your_key_here
-```
-
-Then read it in `app_constants.dart`:
+### Using environment variables instead
 
 ```dart
 static const String apiKey = String.fromEnvironment('GNEWS_API_KEY');
 ```
 
-### Option C — Git secret scanning
 
-If you accidentally commit a key, rotate it immediately on [gnews.io](https://gnews.io) and then remove it from git history:
-
-```bash
-git filter-branch --force --index-filter \
-  "git rm --cached --ignore-unmatch lib/core/constants/app_constants.dart" \
-  --prune-empty --tag-name-filter cat -- --all
-```
-
----
-
-## 📦 Tech Stack
+## Tech Stack
 
 | Category | Package | Version |
 |---|---|---|
@@ -168,7 +136,7 @@ git filter-branch --force --index-filter \
 
 ---
 
-## 🗄 Database Schema
+## Database Schema
 
 ### Sqflite — `articles` table
 
@@ -196,33 +164,29 @@ git filter-branch --force --index-filter \
 
 ---
 
-## 🔔 Background Notifications
+## Background Notifications
 
-The app uses `workmanager` to run a background task periodically:
+Uses `workmanager` to run a periodic background task:
 
 1. Fetches latest articles from GNews API
-2. Compares with cached articles in Sqflite
+2. Compares against cached articles in Sqflite
 3. Inserts new ones into the cache
 4. Fires a local notification if new articles are found
 
-### Important notes for Android
-
-- **Android 13+** — runtime notification permission is requested automatically
-- **Android < 13** — permission is granted by default, no prompt needed
-- **Xiaomi / OPPO / Huawei** — users must manually enable "Autostart" in device settings for background tasks to survive app close
-- **Battery optimization** — the app requests exemption from battery optimization when notifications are enabled
+**Android notes:**
+- Android 13+ — runtime notification permission is requested on first launch
+- Android < 13 — permission granted by default
+- Xiaomi / OPPO / Huawei — users need to enable "Autostart" manually for background tasks to survive app close
+- The app requests battery optimization exemption when notifications are enabled
 
 ---
 
-## 🌍 Changing News Region
+## Changing News Region
 
-To filter news by country, edit `lib/core/constants/app_constants.dart`:
+Edit `lib/core/constants/app_constants.dart`:
 
 ```dart
-// World news (default)
-static const String country = '';
-
-// Specific country
+static const String country = '';   // world
 static const String country = 'us'; // USA
 static const String country = 'gb'; // UK
 static const String country = 'pk'; // Pakistan
@@ -231,46 +195,22 @@ static const String country = 'in'; // India
 
 ---
 
-## 🤝 Contributing
-
-Contributions are welcome!
+## Contributing
 
 1. Fork the repository
 2. Create your branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m 'Add some feature'`
-4. Push to the branch: `git push origin feature/your-feature`
+3. Commit: `git commit -m 'Add some feature'`
+4. Push: `git push origin feature/your-feature`
 5. Open a Pull Request
 
 ---
 
-## 📄 License
+## License
 
-```
-MIT License
-
-Copyright (c) 2026 Labiqa Islam
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-```
+MIT License — Copyright (c) 2026 Labiqa Islam
 
 ---
 
-## 👤 Author
+## Author
 
-- GitHub: [@labiqaislam](https://github.com/labiqaislam)
-
----
-
-*If this project helped you, please consider giving it a ⭐ on GitHub!*
+[@labiqaislam](https://github.com/labiqaislam)
