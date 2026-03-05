@@ -1,7 +1,7 @@
 class AppConstants {
   AppConstants._();
   static const String baseUrl = 'https://gnews.io/api/v4';
-  static const String apiKey = '5c195b66ea5388439fe9550d901a2913';
+  static const String apiKey = 'YOUR_API_KEY_HERE';
   static const String country = 'pk';
   static const int pageSize = 10;
 

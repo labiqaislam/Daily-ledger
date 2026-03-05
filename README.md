@@ -8,7 +8,6 @@ A production-ready Flutter news reader app built with Clean Architecture, offlin
 
 ## 📱 Screenshots
 
-<!-- Add your screenshots here after running the app -->
 | Home Feed | Article Detail | Bookmarks | Notifications |
 | ![home](assets/screenshots/home.png) | ![detail](assets/screenshots/detail.png) | ![bookmarks](assets/screenshots/bookmarks.png) | ![notifications](assets/screenshots/notifications.png) |
 
@@ -87,7 +86,7 @@ UI → Riverpod Provider → Use Case → Repository
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/offline-news-reader.git
+git clone https://github.com/labiqaislam/Daily-ledger.git
 cd offline-news-reader
 ```
 
@@ -121,29 +120,8 @@ flutter build apk --release
 
 ---
 
-## 🔑 Security & API Key
 
-**Do not commit your API key to GitHub.** Follow these steps:
 
-### Option A — `.env` file (simple)
-
-1. Create a `.env` file in the project root:
-```
-GNEWS_API_KEY=your_actual_key_here
-```
-
-2. Add `.env` to `.gitignore`:
-```
-.env
-```
-
-3. Use `flutter_dotenv` package to read it at runtime.
-
-### Option B — `--dart-define` (recommended)
-
-Run with the key injected at build time — never stored in code:
-
-```bash
 # Debug
 flutter run --dart-define=GNEWS_API_KEY=your_key_here
 
@@ -270,7 +248,7 @@ Contributions are welcome!
 ```
 MIT License
 
-Copyright (c) 2026 YOUR_NAME
+Copyright (c) 2026 Labiqa Islam
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -291,8 +269,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 ## 👤 Author
 
-**Your Name**
-- GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+- GitHub: [@labiqaislam](https://github.com/labiqaislam)
 
 ---
 
