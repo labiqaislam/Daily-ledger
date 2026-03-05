@@ -193,17 +193,7 @@ static const String country = 'pk'; // Pakistan
 static const String country = 'in'; // India
 ```
 
----
 
-## Contributing
-
-1. Fork the repository
-2. Create your branch: `git checkout -b feature/your-feature`
-3. Commit: `git commit -m 'Add some feature'`
-4. Push: `git push origin feature/your-feature`
-5. Open a Pull Request
-
----
 
 ## License
 
